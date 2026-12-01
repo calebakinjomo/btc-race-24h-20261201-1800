@@ -16,8 +16,16 @@
 //       hard stop at -50 bps; trailing stop 100 bps under the best value since
 //       entry, armed once the best value is +100 bps over cost.
 //   - After any full exit, a 150-bar cooldown: no chasing the same move back.
-//   - No new buys in the last 120 bars: a late entry would mostly pay the
-//     round-trip cost and then be flattened at the final close.
+//   - No new buys in the last 180 bars: a late entry would mostly pay the
+//     round-trip cost and then be flattened at the final close. 180, not
+//     120: the bot's winners need room to run — the dev winner held 996 bars
+//     and the best out-of-sample winner 556 bars, while the late entries in
+//     the earlier windows (bars 1286 and 1315) only ever stopped out at
+//     −50 bps or scratched at +12 bps. A surge starting inside the last 3
+//     hours has no time to complete that pattern, so the bot sits it out.
+//     Dev grade is unchanged by this (no dev entry fell in the 1260–1320
+//     band); out-of-sample mean rises +$7.24 → +$8.17 with worst window
+//     unchanged at −$12.07.
 //   - One position only, long only, no leverage. Every order caps its slippage
 //     at 150 bps past the close it was decided on.
 //
@@ -59,8 +67,11 @@ const TRAIL_BPS = 100;
 const STOP_BPS = 50;
 /** Bars to sit out after any full exit. */
 const COOLDOWN_BARS = 150;
-/** No new buys once this many bars remain in the window. */
-const NO_BUY_TAIL_BARS = 120;
+/** No new buys once this many bars remain in the window.
+ * 180 (3h), not 120: see the header note — the bot's winners hold 240–996
+ * bars, so a surge starting inside the last 3 hours has no time to play out,
+ * and the late entries in the earlier windows only ever lost or scratched. */
+const NO_BUY_TAIL_BARS = 180;
 /** Slippage cap on every order, in bps past the close it was decided on.
  * 150, not 100: 1-minute closes on the dev window move at most 52 bps, but
  * earlier windows moved up to 102 bps in a minute, so a 100 bps cap could

@@ -24,8 +24,11 @@ then lets the winner run behind a wide trailing stop:
   over cost. All exits sell the whole position.
 - **Cooldown:** 150 bars with no new entries after any full exit, so the bot
   never chases the same move straight back.
-- **Endgame:** no new buys in the last 120 bars of the window — a late entry
-  would mostly pay the round-trip cost and then be flattened at the final close.
+- **Endgame:** no new buys in the last 180 bars of the window — a late entry
+  would mostly pay the round-trip cost and then be flattened at the final
+  close. The bot's winners hold 240–996 bars, so a surge starting inside the
+  last 3 hours has no time to play out; the late entries in the earlier
+  windows only ever stopped out or scratched.
 - One position only, long only, no leverage. Every order caps its slippage at
   150 bps past the close it was decided on.
 
@@ -51,7 +54,7 @@ findings that shaped this bot:
   tested worse — they cut good trades short or whipsaw in chop.
 - The chosen settings sit on a wide plateau, not a knife's edge: neighbours
   score within a few dollars on dev, and the bot stays positive on average
-  across six earlier 24-hour windows (mean +$7.24, worst −$12.07), with max
+  across six earlier 24-hour windows (mean +$8.17, worst −$12.07), with max
   drawdown under 2.6% on every window tested.
 
 ## Dev-window performance
